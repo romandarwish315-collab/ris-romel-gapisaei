@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>ریس رومل گاپیسایی</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,sans-serif;
+background:#101827;
+color:white;
+}
+header{
+background:#172438;
+padding:20px;
+text-align:center;
+border-bottom:1px solid #29364b;
+}
+header h2{margin:0;color:#55d6a5}
+main{max-width:500px;margin:auto;padding:20px}
+.card{
+background:#1b293d;
+padding:20px;
+border-radius:16px;
+margin-top:20px;
+}
+input,button{
+width:100%;
+padding:14px;
+margin-top:12px;
+border-radius:10px;
+border:0;
+font-size:16px;
+}
+input{background:#edf2f7;color:#111}
+button{
+background:#34c99a;
+color:#102030;
+font-weight:bold;
+cursor:pointer;
+}
+.small{color:#aab8ca;font-size:13px}
+#chat{display:none}
+</style>
+</head>
+<body>
+<header>
+<h2>ریس رومل گاپیسایی</h2>
+<p class="small">پیام‌رسان خصوصی</p>
+</header>
+
+<main>
+<section class="card" id="login">
+<h3>ورود به حساب</h3>
+<input id="username" placeholder="نام کاربری">
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود</button>
+<p class="small">حساب‌ها فقط توسط مدیر ساخته می‌شوند.</p>
+<p id="message"></p>
+</section>
+
+<section class="card" id="chat">
+<h3 id="welcome"></h3>
+<p>به پیام‌رسان ریس رومل خوش آمدی.</p>
+<div id="messages"></div>
+<input id="msg" placeholder="پیام خود را بنویس">
+<button onclick="send()">ارسال پیام</button>
+<button onclick="logout()">خروج</button>
+</section>
+</main>
+
+<script>
+function login(){
+document.getElementById("message").textContent=
+"ورود واقعی در مرحله اتصال پایگاه داده فعال می‌شود.";
+}
+function send(){
+let m=document.getElementById("msg").value;
+if(!m)return;
+let p=document.createElement("p");
+p.textContent=m;
+document.getElementById("messages").appendChild(p);
+document.getElementById("msg").value="";
+}
+function logout(){
+document.getElementById("chat").style.display="none";
+document.getElementById("login").style.display="block";
+}
+</script>
+</body>
+</html>
